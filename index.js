@@ -4,6 +4,10 @@ const toOnSrc = (src) => src.replace(/(\.png)$/i, "On$1"); // Function to change
 const toOffSrc = (src) => src.replace(/On(\.png)$/i, "$1"); // Function to change the image source (remove On)
 let activePad = new Set(); // Set to store the active drum pad
 
+// Loading statie for preloader
+let assetsLoaded = false;
+let lastLoadAlertAt = 0;
+
 // Map pad IDs to the key used by playSound
 const idToKey = {
     Kick: "a",
@@ -49,7 +53,113 @@ const midiNoteToKey = {
     82: "f", // A#5-> "F" (Shaker)
 };
 
-/** Image Swap **/
+/** Preloader
+ *  Preloads all images and sounds **/
+(function setupPreloader() {
+    // Preloader logic
+    const imageNames = [
+        "Kick",
+        "Snare",
+        "RackTomLeft",
+        "RackTomRight",
+        "FloorTom",
+        "HiHat",
+        "CrashLeft",
+        "CrashRight",
+        "China",
+        "Ride",
+        "DrumSticks",
+        "Cowbell",
+        "Tambourine",
+        "Shaker",
+    ];
+
+    // Load all images
+    const imageFiles = imageNames.flatMap((name) => ([
+        `./Assets/Images/${name}.png`,
+        `./Assets/Images/${name}On.png`,
+    ]));
+
+    // Load all sounds
+    const soundFiles = [
+        "./Assets/Sounds/Kick.wav",
+        "./Assets/Sounds/Snare.wav",
+        "./Assets/Sounds/SnareAlt.wav",
+        "./Assets/Sounds/SnareRim.wav",
+        "./Assets/Sounds/HiHatClosed.wav",
+        "./Assets/Sounds/HiHatHalfOpen.wav",
+        "./Assets/Sounds/HiHatOpen.wav",
+        "./Assets/Sounds/FloorTom.wav",
+        "./Assets/Sounds/RackTomRight.wav",
+        "./Assets/Sounds/RackTomLeft.wav",
+        "./Assets/Sounds/CrashLeft.wav",
+        "./Assets/Sounds/CrashRight.wav",
+        "./Assets/Sounds/Ride.wav",
+        "./Assets/Sounds/RideBell.wav",
+        "./Assets/Sounds/China.wav",
+        "./Assets/Sounds/DrumSticks.wav",
+        "./Assets/Sounds/Cowbell.wav",
+        "./Assets/Sounds/Tambourine.wav",
+        "./Assets/Sounds/Shaker.wav",
+    ];
+
+    // Load all assets
+    function loadImage(src) {
+        return new Promise((resolve) => {
+            const img = new Image();
+            img.onload = () => resolve({ ok: true, src });
+            img.onerror = () => resolve({ ok: false, src });
+            img.src = src;
+        });
+    }
+
+    function preloadAudio(src) {
+        return new Promise((resolve) => {
+            const audio = new Audio();
+            audio.preload = "auto";
+            const cleanup = () => {
+                audio.oncanplaythrough = null;
+                audio.onloadeddata = null;
+                audio.onerror = null;
+            };
+            // canplaythrough is ideal, fallback to loadeddata if not fired
+            audio.oncanplaythrough = () => { cleanup(); resolve({ ok: true, src }); };
+            audio.onloadeddata = () => { cleanup(); resolve({ ok: true, src }); };
+            audio.onerror = () => { cleanup(); resolve({ ok: false, src }); };
+            // As a safety timeout (in case events don't fire due to caching quirks)
+            setTimeout(() => { cleanup(); resolve({ ok: true, src }); }, 8000);
+            audio.src = src;
+            // Explicitly trigger loading
+            try { audio.load(); } catch (_) {}
+        });
+    }
+
+    function preloadAssets() {
+        const imagePromises = imageFiles.map(loadImage);
+        const audioPromises = soundFiles.map(preloadAudio);
+        return Promise.allSettled([...imagePromises, ...audioPromises]).then(() => {
+            assetsLoaded = true;
+        });
+    }
+
+    // Start as soon as DOM is ready
+    const start = () => preloadAssets().catch(() => { assetsLoaded = true; });
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start, { once: true });
+    } else {
+        start();
+    }
+
+
+
+
+
+
+})();
+
+/** Image Swap
+ *  Swaps the image of a pad when clicked or key pressed
+ *  Reverts to the base image when the key is released or the mouse leaves the pad area **/
 // Helper to revert a single pad's image
 function revertPadImage(drumPadTemp) {
     const img = drumPadTemp.querySelector("img");
@@ -66,7 +176,8 @@ function setImage(src) {
     imgEl.src = toOnSrc(src);
 }
 
-/** Mouse and Touch Event Listeners **/
+/** Mouse and Touch Event Listeners
+ *  Listen for mouse and touch events on drum pads **/
 // Button press/release (mouse and touch) listeners per pad
 for (let i = 0; i < numberOfDrumPads; i++) {
     const padEl = document.querySelectorAll(".drum-pad")[i];
@@ -102,7 +213,8 @@ document.addEventListener("mouseup", function () {
     });
 });
 
-/** Keyboard Event Listener **/
+/** Keyboard Event Listener
+ *  Listen for keyboard events and play sounds when keys are pressed or released **/
 // Keyboard press event listener ON
 document.addEventListener("keydown", function (event) {
     if (event.repeat) return; // ignoree auto-repeat
@@ -122,7 +234,9 @@ document.addEventListener("keyup", function (event) {
     }
 })
 
-/** Midi Event Listener **/
+/** Midi Event Listener
+ *  Listen for MIDI events and play sounds when keys are pressed or released
+ *  Requires Web MIDI API support **/
 // Initialize Web MIDI
 function initMIDI() {
     if (!navigator.requestMIDIAccess) {
@@ -179,13 +293,16 @@ function handleMIDIMessage(event) {
 }
 
 // Kick off MIDI after DOM is ready
+
 if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initMIDI);
 } else {
     initMIDI();
 }
 
-/** Playback Function**/
+/** Playback Function
+ *  Plays the sound associated with a key pressed or released
+ *  Reverts the pad image when the sound is finished **/
 // Play sound based on the key pressed
 function playSound(key) {
     switch (key) {
