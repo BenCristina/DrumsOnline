@@ -1,0 +1,151 @@
+.container {
+    display: grid;
+    justify-content: center;
+}
+
+body {
+    background-color: #101010;
+    color: #fafafa;
+    font-family: 'Roboto', sans-serif;
+}
+
+#drum-kit {
+    justify-content: center;
+    background-color: #393E46;
+    width: 1000px;
+    height: 600px;
+}
+
+.keymap {
+    display: flex;
+    justify-content: center;
+}
+
+.keymap-computer {
+    margin-right: 50px;
+}
+
+.keymap-midi {
+    margin-left: 50px;
+}
+
+/* Footer */
+.footer {
+    display: block;
+    margin-top: 50px;
+    height: 100px;
+    background-color: #222831;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.social-icon {
+    height: 20px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    margin: 20px 15px;
+}
+
+#apple-music-logo {
+    padding-bottom: 3px;
+    height: 17px;
+}
+
+.social-icon:hover {
+    filter: brightness(0.8);
+    transform: scale(1.1);
+}
+
+.copyright {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.copyright > p {
+    font-size: 0.8rem;
+    font-weight: lighter;
+}
+
+
+.drum-pad {
+    position: absolute;
+
+}
+
+.drum-pad:active {
+    visibility: visible;
+}
+
+#Kick.drum-pad {
+    margin-top: 256px;
+    margin-left: 255px;
+}
+
+#Snare.drum-pad {
+    margin-top: 302px;
+    margin-left: 172px;
+}
+
+#HiHat {
+    margin-top: 165px;
+    margin-left: 35px;
+}
+
+#RackTomLeft {
+    margin-top: 130px;
+    margin-left: 275px;
+}
+
+#RackTomRight {
+    margin-top: 130px;
+    margin-left: 420px;
+}
+
+#FloorTom {
+    margin-top: 310px;
+    margin-left: 510px;
+}
+
+#Ride {
+    margin-top: 110px;
+    margin-left: 480px;
+}
+
+#CrashLeft {
+    margin-top: 26px;
+    margin-left: 106px;
+}
+
+#CrashRight {
+    margin-top: 30px;
+    margin-left: 500px;
+}
+
+#China {
+    margin-top: 110px;
+    margin-left: 690px;
+}
+
+#Cowbell {
+    margin-top: 180px;
+    margin-left: 385px;
+}
+
+#Tambourine {
+    margin-top: 20px;
+    margin-left: 900px;
+}
+
+#DrumSticks {
+    margin-top: 120px;
+    margin-left: 905px;
+}
+
+#Shaker {
+    margin-top: 220px;
+    margin-left: 920px;
+}
