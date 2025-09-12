@@ -9,6 +9,10 @@ body {
     font-family: 'Roboto', sans-serif;
 }
 
+.skip-link {
+    display: none;
+}
+
 #drum-kit {
     justify-content: center;
     background-color: #393E46;
@@ -37,7 +41,7 @@ body {
     background-color: #222831;
 }
 
-.social-links {
+.social-icons-wrapper {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -59,13 +63,13 @@ body {
     transform: scale(1.1);
 }
 
-.copyright {
+.copyright-wrapper {
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.copyright > p {
+.copyright-wrapper > p {
     font-size: 0.8rem;
     font-weight: lighter;
 }
@@ -111,8 +115,8 @@ body {
 }
 
 #Ride {
-    margin-top: 110px;
-    margin-left: 480px;
+    margin-top: 200px;
+    margin-left: 520px;
 }
 
 #CrashLeft {

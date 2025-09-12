@@ -11,122 +11,155 @@
 </head>
 <body>
 <div class="container">
+    <a href="#main" class="skip-link">Skip to content</a>
     <div class="header">
-        <h1>Drums Online v1.0</h1>
-        <h2>Turn your keyboard into a drum kit!</h2>
+        <div class="h1-wrapper">
+            <h1>Drums Online v1.0</h1>
+        </div>
+        <div class="h2-wrapper">
+            <h2>Turn your keyboard into a drum kit!</h2>
+        </div>
     </div>
-    <div class="main">
-        <div id="drum-kit">
-            <div class="drum-pad" id="Tambourine">
-                <img src="./Assets/Images/Tambourine.png" alt="Tambourine">
-            </div>
-            <div class="drum-pad" id="DrumSticks">
-                <img src="./Assets/Images/DrumSticks.png" alt="Drum Sticks">
-            </div>
-            <div class="drum-pad" id="Shaker">
-                <img src="./Assets/Images/Shaker.png" alt="Shaker">
-            </div>
-            <div class="drum-pad" id="RackTomRight">
-                <img src="./Assets/Images/RackTomRight.png" alt="Rack Tom Right">
-            </div>
-            <div class="drum-pad" id="CrashLeft">
-                <img src="Assets/Images/CrashLeft.png" alt="Crash Left">
-            </div>
-            <div class="drum-pad" id="CrashRight">
-                <img src="Assets/Images/CrashRight.png" alt="Crash Right">
-            </div>
-            <div class="drum-pad" id="Kick">
-                <img src="./Assets/Images/Kick.png" alt="Kick">
-            </div>
-            <div class="drum-pad" id="HiHat">
-                <img src="./Assets/Images/HiHat.png" alt="HiHat">
-            </div>
-            <div class="drum-pad" id="Ride">
-                <img src="./Assets/Images/Ride.png" alt="Ride">
-            </div>
-            <div class="drum-pad" id="Cowbell">
-                <img src="Assets/Images/Cowbell.png" alt="Cowbell">
-            </div>
-            <div class="drum-pad" id="Snare">
-                <img src="./Assets/Images/Snare.png" alt="Snare">
-            </div>
-            <div class="drum-pad" id="RackTomLeft">
-                <img src="./Assets/Images/RackTomLeft.png" alt="Rack Tom Left">
-            </div>
-            <div class="drum-pad" id="FloorTom">
-                <img src="./Assets/Images/FloorTom.png" alt="Floor Tom">
-            </div>
-            <div class="drum-pad" id="China">
-                <img src="Assets/Images/China.png" alt="China Cymbal">
-            </div>
-        </div>
-        <div id="instructions">
-            <h3>How to Play</h3>
-            <p>Hit the keys (English layout works best) and unleash your inner drummer.<br>
-                Prefer to click or tap? Smash those drum images and feel the beat!</p>
-            <p>Ready to take it to the next level? Plug in your MIDI keyboard and jam like a true professional!</p>
-            <h3>The stage is yours!</h3>
-            <p>Check out the keymaps below to see exactly which keys trigger which sounds. Time to make some noise!</p>
-            <div class="keymap">
-                <div class="keymap-computer">
-                    <h4>Keymap (Computer)</h4>
-                    <ul>
-                        <li>"A" = Kick</li>
-                        <li>"S" = Snare</li>
-                        <li>"W" = Snare Rim</li>
-                        <li>"D" = Snare Alt</li>
-                        <li>"J" = Rack Tom Left</li>
-                        <li>"H" = Rack Tom Right</li>
-                        <li>"G" = Floor Tom</li>
-                        <li>"T" = HiHat Closed</li>
-                        <li>"Y" = HiHat Semi Open</li>
-                        <li>"U" = HiHat Open</li>
-                        <li>"I" = Crash Left</li>
-                        <li>"P" = Crash Right</li>
-                        <li>"K" = China</li>
-                        <li>"O" = Ride</li>
-                        <li>"L" = Ride Bell</li>
-                        <li>"Q" = Drum Sticks</li>
-                        <li>"E" = Cowbell</li>
-                        <li>"R" = Tambourine</li>
-                        <li>"F" = Shaker</li>
-                    </ul>
+    <div class="content">
+        <main id="main">
+            <div id="drum-kit">
+                <div class="drum-pad" id="Tambourine">
+                    <img src="./Assets/Images/Tambourine.png" alt="Tambourine">
                 </div>
-                <div class="keymap-midi">
-                    <h4>Keymap (MIDI)</h4>
-                    <ul>
-                        <li>A#3 = Drum Sticks</li>
-                        <li>B3, C4 = Kick</li>
-                        <li>C#4 = Snare Rim</li>
-                        <li>D4 = Snare</li>
-                        <li>D#4 = Cowbell</li>
-                        <li>E4 = Snare Alt</li>
-                        <li>F4 = Floor Tom</li>
-                        <li>F#4 = HiHat Closed</li>
-                        <li>G4 = Floor Tom</li>
-                        <li>G#4 = HiHat Semi Open</li>
-                        <li>A4 = Rack Tom Right</li>
-                        <li>A#4 = HiHat Open</li>
-                        <li>A4 = Rack Tom Right</li>
-                        <li>C5 = Rack Tom Left</li>
-                        <li>C#5 = Crash Left</li>
-                        <li>D5 = Rack Tom Left</li>
-                        <li>D#5 = Ride</li>
-                        <li>E5 = China</li>
-                        <li>F5 = Ride Bell</li>
-                        <li>F#5 = Crash Right</li>
-                        <li>G#5 = Tambourine</li>
-                        <li>A#5 = Shaker</li>
-                    </ul>
+                <div class="drum-pad" id="DrumSticks">
+                    <img src="./Assets/Images/DrumSticks.png" alt="Drum Sticks">
+                </div>
+                <div class="drum-pad" id="Shaker">
+                    <img src="./Assets/Images/Shaker.png" alt="Shaker">
+                </div>
+                <div class="drum-pad" id="RackTomRight">
+                    <img src="./Assets/Images/RackTomRight.png" alt="Rack Tom Right">
+                </div>
+                <div class="drum-pad" id="CrashLeft">
+                    <img src="Assets/Images/CrashLeft.png" alt="Crash Left">
+                </div>
+                <div class="drum-pad" id="CrashRight">
+                    <img src="Assets/Images/CrashRight.png" alt="Crash Right">
+                </div>
+                <div class="drum-pad" id="Kick">
+                    <img src="./Assets/Images/Kick.png" alt="Kick">
+                </div>
+                <div class="drum-pad" id="HiHat">
+                    <img src="./Assets/Images/HiHat.png" alt="HiHat">
+                </div>
+                <div class="drum-pad" id="Ride">
+                    <img src="./Assets/Images/Ride.png" alt="Ride">
+                </div>
+                <div class="drum-pad" id="Cowbell">
+                    <img src="Assets/Images/Cowbell.png" alt="Cowbell">
+                </div>
+                <div class="drum-pad" id="Snare">
+                    <img src="./Assets/Images/Snare.png" alt="Snare">
+                </div>
+                <div class="drum-pad" id="RackTomLeft">
+                    <img src="./Assets/Images/RackTomLeft.png" alt="Rack Tom Left">
+                </div>
+                <div class="drum-pad" id="FloorTom">
+                    <img src="./Assets/Images/FloorTom.png" alt="Floor Tom">
+                </div>
+                <div class="drum-pad" id="China">
+                    <img src="Assets/Images/China.png" alt="China Cymbal">
                 </div>
             </div>
-        </div>
+            <div id="instructions">
+                <div class="h3-wrapper">
+                    <h3>How to Play</h3>
+                </div>
+                <div class="p-wrapper">
+                    <p>Hit the keys (English layout works best) and unleash your inner drummer.<br>
+                        Prefer to click or tap? Smash those drum images and feel the beat!</p>
+                </div>
+                <div class="p-wrapper">
+                    <p>Ready to take it to the next level? Plug in your MIDI keyboard and jam like a true
+                        professional!</p>
+                </div>
+                <div class="h3-wrapper">
+                    <h3>The stage is yours!</h3>
+                </div>
+                <div class="p-wrapper">
+                    <p>Check out the keymaps below to see exactly which keys trigger which sounds. Time to make some
+                        noise!</p>
+                </div>
+                <div class="keymap">
+                    <div class="keymap-computer">
+                        <div class="h4-wrapper">
+                            <h4>Keymap (Computer)</h4>
+                        </div>
+                        <div class="ul-wrapper">
+                            <ul>
+                                <li>"A" = Kick</li>
+                                <li>"S" = Snare</li>
+                                <li>"W" = Snare Rim</li>
+                                <li>"D" = Snare Alt</li>
+                                <li>"J" = Rack Tom Left</li>
+                                <li>"H" = Rack Tom Right</li>
+                                <li>"G" = Floor Tom</li>
+                                <li>"T" = HiHat Closed</li>
+                                <li>"Y" = HiHat Semi Open</li>
+                                <li>"U" = HiHat Open</li>
+                                <li>"I" = Crash Left</li>
+                                <li>"P" = Crash Right</li>
+                                <li>"K" = China</li>
+                                <li>"O" = Ride</li>
+                                <li>"L" = Ride Bell</li>
+                                <li>"Q" = Drum Sticks</li>
+                                <li>"E" = Cowbell</li>
+                                <li>"R" = Tambourine</li>
+                                <li>"F" = Shaker</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="keymap-midi">
+                        <div class="h4-wrapper">
+                            <h4>Keymap (MIDI)</h4>
+                        </div>
+                        <div class="ul-wrapper">
+                            <ul>
+                                <li>A#3 = Drum Sticks</li>
+                                <li>B3, C4 = Kick</li>
+                                <li>C#4 = Snare Rim</li>
+                                <li>D4 = Snare</li>
+                                <li>D#4 = Cowbell</li>
+                                <li>E4 = Snare Alt</li>
+                                <li>F4 = Floor Tom</li>
+                                <li>F#4 = HiHat Closed</li>
+                                <li>G4 = Floor Tom</li>
+                                <li>G#4 = HiHat Semi Open</li>
+                                <li>A4 = Rack Tom Right</li>
+                                <li>A#4 = HiHat Open</li>
+                                <li>A4 = Rack Tom Right</li>
+                                <li>C5 = Rack Tom Left</li>
+                                <li>C#5 = Crash Left</li>
+                                <li>D5 = Rack Tom Left</li>
+                                <li>D#5 = Ride</li>
+                                <li>E5 = China</li>
+                                <li>F5 = Ride Bell</li>
+                                <li>F#5 = Crash Right</li>
+                                <li>G#5 = Tambourine</li>
+                                <li>A#5 = Shaker</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
     </div>
     <div class="footer">
-        <div class="social-links">
+        <div class="social-icons-wrapper">
+            <div class="github">
+                <a href="https://github.com/BenCristina" target="_blank">
+                    <img src="./Assets/Images/github-logo.png" alt="GitHub logo" class="social-icon" id="github-logo">
+                </a>
+            </div>
             <div class="apple-music">
                 <a href="https://music.apple.com/de/artist/benjamin-cristina/1221550774?l=en-GB" target="_blank">
-                    <img src="./Assets/Images/apple-music-logo.png" alt="Apple Music logo" class="social-icon" id="apple-music-logo">
+                    <img src="./Assets/Images/apple-music-logo.png" alt="Apple Music logo" class="social-icon"
+                         id="apple-music-logo">
                 </a>
             </div>
             <div class="youtube">
@@ -136,11 +169,12 @@
             </div>
             <div class="linkedin">
                 <a href="https://www.linkedin.com/in/benjamin-cristina" target="_blank">
-                    <img src="./Assets/Images/linkedIn-logo.png" alt="LinkedIn logo" class="social-icon" id="linkedIn-logo">
+                    <img src="./Assets/Images/linkedIn-logo.png" alt="LinkedIn logo" class="social-icon"
+                         id="linkedIn-logo">
                 </a>
             </div>
         </div>
-        <div class="copyright">
+        <div class="copyright-wrapper">
             <p>
                 ©2025 Benjamin Cristina. All rights reserved.
             </p>
